@@ -13,7 +13,7 @@ class ReportError(Exception):
     # @classmethod receives the class itself as `cls` instead of an instance (`self`).
     @classmethod
     def check_order(cls, order: object) -> None:
-        #Validate order attributes once in a single place
+        # Validate order attributes once in a single place
         # Type as `object` to keep coupling loose and allow simple test doubles;
         # getattr returns None safely instead of raising AttributeError if missing
         quantity = getattr(order, "quantity", None)

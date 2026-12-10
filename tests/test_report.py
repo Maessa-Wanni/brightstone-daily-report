@@ -1,6 +1,6 @@
 import pytest
-from report.exceptions import InvalidCsvError, ReportError
 
+from report.exceptions import InvalidCsvError, ReportError
 from report.reader import Order
 from report.report import (
     ReportSummary,

@@ -27,7 +27,8 @@ def get_total_orders(orders: list[Order]) -> int:
     _validate_orders(orders)
     return len(orders)
 
-#Return total revenue across all orders.
+
+# Return total revenue across all orders.
 def get_total_revenue(orders: list[Order]) -> float:
     _validate_orders(orders)
     return round(sum(order.quantity * order.price for order in orders), 2)
