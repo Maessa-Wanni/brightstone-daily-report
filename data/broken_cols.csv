@@ -1,0 +1,6 @@
+order_id,date,customer,product,quantity,price
+ORD-1001,2026-12-06,Van Dijk Retail,Barcode Scanner X1,2,149.50
+ORD-1002,2026-12-06,Bakker Logistics,Thermal Label Roll,10,12.00
+ORD-1003,2026-12-06,Van Dijk Retail,Pallet Jack Pro,1,890.00
+ORD-1004,2026-12-06,de Vries Supply,Barcode Scanner X1,3,149.50
+ORD-1005,2026-12-06,Jansen Goods,Stretch Wrap Box,5,24.00
