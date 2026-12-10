@@ -1,12 +1,16 @@
 import json
 from pathlib import Path
 
+from report.exceptions import InvalidCsvError
 from report.report import ReportSummary
 
 
 # Create output folder if it does not exist.
 def _make_output_dir(output_path: Path) -> None:
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise InvalidCsvError(f"Cannot create output directory '{output_path.parent}': {exc}") from exc
 
 
 # Save report summary as a JSON file.
@@ -28,8 +32,11 @@ def write_json_report(summary: ReportSummary, output_path_str: str) -> Path:
         "revenue_by_category": summary.revenue_by_category,
     }
 
-    with output_path.open(mode="w", encoding="utf-8") as file:
-        json.dump(payload, file, indent=2, ensure_ascii=False)
+    try:
+        with output_path.open(mode="w", encoding="utf-8") as file:
+            json.dump(payload, file, indent=2, ensure_ascii=False)
+    except OSError as exc:
+        raise InvalidCsvError(f"Failed writing JSON report to '{output_path}': {exc}") from exc
 
     return output_path
 
@@ -58,7 +65,10 @@ def write_markdown_report(summary: ReportSummary, output_path_str: str) -> Path:
     for category, amount in summary.revenue_by_category.items():
         lines.append(f"- {category}: {amount}")
 
-    with output_path.open(mode="w", encoding="utf-8") as file:
-        file.write("\n".join(lines) + "\n")
+    try:
+        with output_path.open(mode="w", encoding="utf-8") as file:
+            file.write("\n".join(lines) + "\n")
+    except OSError as exc:
+        raise InvalidCsvError(f"Failed writing Markdown report to '{output_path}': {exc}") from exc
 
     return output_path
