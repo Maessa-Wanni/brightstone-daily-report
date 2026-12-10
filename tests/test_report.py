@@ -1,8 +1,15 @@
 import pytest
+
 from report.exceptions import InvalidCsvError, ReportError
 from report.reader import Order
-from report.report import get_revenue_by_category, get_top_products, get_total_orders, get_total_revenue, ReportSummary, \
-    get_top_customers
+from report.report import (
+    ReportSummary,
+    get_revenue_by_category,
+    get_top_customers,
+    get_top_products,
+    get_total_orders,
+    get_total_revenue,
+)
 
 ORDERS = [
     Order("1", "2026-12-06", "C1", "P1", "CatA", 2, 100.0),

@@ -1,6 +1,7 @@
 import csv
-from pathlib import Path
 from dataclasses import dataclass
+from pathlib import Path
+
 from report.exceptions import InvalidCsvError, MissingColumnError
 
 REQUIRED_COLUMNS = {
@@ -40,20 +41,19 @@ def read_orders(csv_path: str) -> list[Order]:
                     f"Missing required columns in {path}: {', '.join(sorted(missing))}"
                 )
             for row in reader:
-                if not any(
-                        value.strip() for value in row.values() if isinstance(value, str)
-                ):
+                if not any(value.strip() for value in row.values() if isinstance(value, str)):
                     continue
-                orders.append(Order(
-                    order_id=row["order_id"].strip(),
-                    date=row["date"].strip(),
-                    customer=row["customer"].strip(),
-                    product=row["product"].strip(),
-                    category=row["category"].strip(),
-                    quantity=int(row["quantity"].strip()),
-                    price=float(row["price"].strip()),
-                ))
-
+                orders.append(
+                    Order(
+                        order_id=row["order_id"].strip(),
+                        date=row["date"].strip(),
+                        customer=row["customer"].strip(),
+                        product=row["product"].strip(),
+                        category=row["category"].strip(),
+                        quantity=int(row["quantity"].strip()),
+                        price=float(row["price"].strip()),
+                    )
+                )
 
     except FileNotFoundError as exc:
         raise InvalidCsvError(f"Orders file not found: {path}") from exc

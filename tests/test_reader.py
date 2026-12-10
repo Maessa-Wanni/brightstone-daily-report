@@ -1,10 +1,9 @@
 from pathlib import Path
+
 import pytest
-from report.reader import Order
 
 from report.exceptions import InvalidCsvError, MissingColumnError
-from report.reader import read_orders
-from report.exceptions import InvalidCsvError, ReportError
+from report.reader import Order, read_orders
 
 HEADER = "order_id,date,customer,product,category,quantity,price\n"
 
@@ -49,9 +48,7 @@ def test_read_missing_file(tmp_path: Path) -> None:
 def test_read_multiple_rows(tmp_path: Path) -> None:
     f = tmp_path / "two.csv"
     f.write_text(
-        HEADER
-        + "1,2026-12-06,C1,P1,Cat,1,10.0\n"
-        + "2,2026-12-06,C2,P2,Cat,2,20.0\n",
+        HEADER + "1,2026-12-06,C1,P1,Cat,1,10.0\n" + "2,2026-12-06,C2,P2,Cat,2,20.0\n",
         encoding="utf-8",
     )
     assert len(read_orders(str(f))) == 2
