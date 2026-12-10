@@ -1,7 +1,13 @@
 import sys
 from pathlib import Path
+
 from pytest import MonkeyPatch
+
 from report.cli import main
+
+
+def _raise_runtime_error(_path: str) -> list[object]:
+    raise RuntimeError("x")
 
 
 def test_cli_codes(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
@@ -21,9 +27,7 @@ def test_cli_codes(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
     monkeypatch.setattr(sys, "argv", ["report", "--input", str(tmp_path / "nope.csv")])
     assert main() == 1
 
-    monkeypatch.setattr(
-        "report.cli.read_orders", lambda _p: (_ for _ in ()).throw(RuntimeError("x"))
-    )
+    monkeypatch.setattr("report.cli.read_orders", _raise_runtime_error)
     monkeypatch.setattr(sys, "argv", ["report", "--input", "x.csv"])
     assert main() == 2
 

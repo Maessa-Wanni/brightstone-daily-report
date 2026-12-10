@@ -5,7 +5,6 @@ from report.exceptions import InvalidCsvError
 from report.report import ReportSummary
 
 
-# Create output folder if it does not exist.
 def _make_output_dir(output_path: Path) -> None:
     try:
         output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -15,11 +14,9 @@ def _make_output_dir(output_path: Path) -> None:
         ) from exc
 
 
-# Save report summary as a JSON file.
 def write_json_report(summary: ReportSummary, output_path_str: str) -> Path:
     output_path = Path(output_path_str)
     _make_output_dir(output_path)
-    # Map tuples to named dicts so JSON consumers see explicit field names instead of arrays.
     payload = {
         "total_orders": summary.total_orders,
         "total_revenue": summary.total_revenue,
@@ -41,11 +38,9 @@ def write_json_report(summary: ReportSummary, output_path_str: str) -> Path:
     return output_path
 
 
-# Save report summary as a Markdown file.
 def write_markdown_report(summary: ReportSummary, output_path_str: str) -> Path:
     output_path = Path(output_path_str)
     _make_output_dir(output_path)
-    # Collect lines in a list first so section formatting stays clean and easy to inspect.
     lines: list[str] = [
         "# Daily Orders Report",
         "",

@@ -13,13 +13,10 @@ from report.report import (
 )
 from report.writer import write_json_report, write_markdown_report
 
-# Create a module-scoped logger so log messages show where they came from.
 logger = logging.getLogger(__name__)
 
 
-# Create the CLI argument parser.
 def build_parser() -> argparse.ArgumentParser:
-    # Configure CLI options with sensible defaults for daily order files.
     parser = argparse.ArgumentParser(
         prog="report",
         description="Generate a daily order report in Markdown or JSON.",
@@ -43,13 +40,9 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-# Run the CLI and return exit code (0 = ok, 1 = input issue, 2 = config/unexpected error).
 def main() -> int:
-    # Show INFO and higher logs as "<LEVEL>: <message>" instead of raw print or default format.
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    # Build the CLI parser separately so options and defaults stay easy to read and test.
     parser = build_parser()
-    # Read the arguments passed on the command line into a clean object.
     args = parser.parse_args()
 
     try:
