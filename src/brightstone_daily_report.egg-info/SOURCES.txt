@@ -1,0 +1,12 @@
+pyproject.toml
+src/brightstone_daily_report.egg-info/PKG-INFO
+src/brightstone_daily_report.egg-info/SOURCES.txt
+src/brightstone_daily_report.egg-info/dependency_links.txt
+src/brightstone_daily_report.egg-info/top_level.txt
+src/report/__init__.py
+src/report/__main__.py
+src/report/cli.py
+src/report/reader.py
+src/report/report.py
+src/report/writer.py
+tests/test_reader.py

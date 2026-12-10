@@ -1,0 +1,45 @@
+{
+  "total_orders": 5,
+  "total_revenue": 1877.5,
+  "top_products": [
+    {
+      "product": "Pallet Jack Pro",
+      "revenue": 890.0
+    },
+    {
+      "product": "Barcode Scanner X1",
+      "revenue": 747.5
+    },
+    {
+      "product": "Thermal Label Roll",
+      "revenue": 120.0
+    },
+    {
+      "product": "Stretch Wrap Box",
+      "revenue": 120.0
+    }
+  ],
+  "top_customers": [
+    {
+      "customer": "Van Dijk Retail",
+      "revenue": 1189.0
+    },
+    {
+      "customer": "de Vries Supply",
+      "revenue": 448.5
+    },
+    {
+      "customer": "Bakker Logistics",
+      "revenue": 120.0
+    },
+    {
+      "customer": "Jansen Goods",
+      "revenue": 120.0
+    }
+  ],
+  "revenue_by_category": {
+    "Hardware": 747.5,
+    "Supplies": 240.0,
+    "Equipment": 890.0
+  }
+}

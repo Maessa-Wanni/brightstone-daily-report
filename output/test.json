@@ -1,0 +1,19 @@
+{
+  "total_orders": 5,
+  "total_revenue": 1877.5,
+  "top_products": [
+    [
+      "Pallet Jack Pro",
+      890.0
+    ]
+  ],
+  "top_customers": [
+    [
+      "Van Dijk Retail",
+      1189.0
+    ]
+  ],
+  "revenue_by_category": {
+    "Equipment": 890.0
+  }
+}
