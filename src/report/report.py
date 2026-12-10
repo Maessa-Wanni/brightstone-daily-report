@@ -1,5 +1,17 @@
 from report.reader import Order
 
+from dataclasses import dataclass
+
+
+# Summary metrics calculated from orders.
+@dataclass
+class ReportSummary:
+    total_orders: int
+    total_revenue: float
+    top_products: list[tuple[str, float]]
+    top_customers: list[tuple[str, float]]
+    revenue_by_category: dict[str, float]
+
 
 # Return the total number of orders
 def get_total_orders(orders: list[Order]) -> int:
@@ -21,7 +33,7 @@ def get_revenue_by_category(orders: list[Order]) -> dict[str, float]:
 
 
 # Return top items sorted by total revenue descending.
-def get_top_by_revenue(orders: list[Order], attr: str, limit: int = 5) -> list[tuple[str, float]]:
+def _top_by_revenue(orders: list[Order], attr: str, limit: int = 5) -> list[tuple[str, float]]:
     totals: dict[str, float] = {}
     for order in orders:
         key = str(getattr(order, attr))
@@ -33,9 +45,9 @@ def get_top_by_revenue(orders: list[Order], attr: str, limit: int = 5) -> list[t
 
 # Return the top products by total revenue.
 def get_top_products(orders: list[Order], limit: int = 5) -> list[tuple[str, float]]:
-    return get_top_by_revenue(orders, "product", limit=limit)
+    return _top_by_revenue(orders, "product", limit=limit)
 
 
 # Return the top customers by total revenue.
 def get_top_customers(orders: list[Order], limit: int = 5) -> list[tuple[str, float]]:
-    return get_top_by_revenue(orders, "customer", limit=limit)
+    return _top_by_revenue(orders, "customer", limit=limit)
