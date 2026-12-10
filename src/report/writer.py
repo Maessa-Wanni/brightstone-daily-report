@@ -10,7 +10,9 @@ def _make_output_dir(output_path: Path) -> None:
     try:
         output_path.parent.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
-        raise InvalidCsvError(f"Cannot create output directory '{output_path.parent}': {exc}") from exc
+        raise InvalidCsvError(
+            f"Cannot create output directory '{output_path.parent}': {exc}"
+        ) from exc
 
 
 # Save report summary as a JSON file.
@@ -22,12 +24,10 @@ def write_json_report(summary: ReportSummary, output_path_str: str) -> Path:
         "total_orders": summary.total_orders,
         "total_revenue": summary.total_revenue,
         "top_products": [
-            {"product": name, "revenue": amount}
-            for name, amount in summary.top_products
+            {"product": name, "revenue": amount} for name, amount in summary.top_products
         ],
         "top_customers": [
-            {"customer": name, "revenue": amount}
-            for name, amount in summary.top_customers
+            {"customer": name, "revenue": amount} for name, amount in summary.top_customers
         ],
         "revenue_by_category": summary.revenue_by_category,
     }

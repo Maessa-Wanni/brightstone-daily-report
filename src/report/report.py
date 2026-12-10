@@ -27,13 +27,13 @@ def get_total_orders(orders: list[Order]) -> int:
     _validate_orders(orders)
     return len(orders)
 
-
+#Return total revenue across all orders.
 def get_total_revenue(orders: list[Order]) -> float:
-    """Return total revenue across all orders."""
     _validate_orders(orders)
     return round(sum(order.quantity * order.price for order in orders), 2)
 
-#Return top items sorted by revenue
+
+# Return top items sorted by revenue
 def _top_by_field(orders: list[Order], attr: str, limit: int = 5) -> list[tuple[str, float]]:
     _validate_orders(orders)
     totals: dict[str, float] = {}
@@ -42,15 +42,18 @@ def _top_by_field(orders: list[Order], attr: str, limit: int = 5) -> list[tuple[
         totals[name] = round(totals.get(name, 0.0) + (order.quantity * order.price), 2)
     return sorted(totals.items(), key=lambda x: x[1], reverse=True)[:limit]
 
-#Return top products by revenue
+
+# Return top products by revenue
 def get_top_products(orders: list[Order], limit: int = 5) -> list[tuple[str, float]]:
     return _top_by_field(orders, "product", limit=limit)
 
-#Return top customers by revenue.
+
+# Return top customers by revenue.
 def get_top_customers(orders: list[Order], limit: int = 5) -> list[tuple[str, float]]:
     return _top_by_field(orders, "customer", limit=limit)
 
-#Return total revenue per category
+
+# Return total revenue per category
 def get_revenue_by_category(orders: list[Order]) -> dict[str, float]:
     _validate_orders(orders)
     totals: dict[str, float] = {}
