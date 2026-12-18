@@ -19,6 +19,8 @@ def _validate_orders(orders: list[Order]) -> None:
     for order in orders:
         ReportError.check_order(order)
 
+def _order_amount(order: Order) -> float:
+    return order.quantity * order.price
 
 def get_total_orders(orders: list[Order]) -> int:
     _validate_orders(orders)
@@ -27,17 +29,23 @@ def get_total_orders(orders: list[Order]) -> int:
 
 def get_total_revenue(orders: list[Order]) -> float:
     _validate_orders(orders)
-    return round(sum(order.quantity * order.price for order in orders), 2)
+    total = sum(_order_amount(order) for order in orders)
+    return round(float(total), 2)
 
 
-def _top_by_field(orders: list[Order], attr: str, limit: int = 5) -> list[tuple[str, float]]:
+def _sum_by_field(orders: list[Order], attr: str) -> dict[str, float]:
     _validate_orders(orders)
     totals: dict[str, float] = {}
     for order in orders:
-        name = getattr(order, attr)
-        totals[name] = round(totals.get(name, 0.0) + (order.quantity * order.price), 2)
-    return sorted(totals.items(), key=lambda x: x[1], reverse=True)[:limit]
+        key = getattr(order, attr)
+        totals[key] = totals.get(key, 0.0) + _order_amount(order)
+    return {key: round(value, 2) for key, value in totals.items()}
 
+def _top_by_field(orders: list[Order], attr: str, limit: int = 5) -> list[tuple[str, float]]:
+
+    totals= _sum_by_field(orders, attr)
+    ranked = sorted(totals.items(), key=lambda item: (-item[1], item[0]))
+    return ranked[:limit]
 
 def get_top_products(orders: list[Order], limit: int = 5) -> list[tuple[str, float]]:
     return _top_by_field(orders, "product", limit=limit)
@@ -48,10 +56,6 @@ def get_top_customers(orders: list[Order], limit: int = 5) -> list[tuple[str, fl
 
 
 def get_revenue_by_category(orders: list[Order]) -> dict[str, float]:
-    _validate_orders(orders)
-    totals: dict[str, float] = {}
-    for order in orders:
-        totals[order.category] = round(
-            totals.get(order.category, 0.0) + (order.quantity * order.price), 2
-        )
-    return totals
+    totals = _sum_by_field(orders, "category")
+    # Highest revenue first; swap to `key=lambda item: item[0]` if alphabetical is required.
+    return dict(sorted(totals.items(), key=lambda item: (-item[1], item[0])))

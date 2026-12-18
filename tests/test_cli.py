@@ -53,4 +53,4 @@ def test_cli_markdown_output(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
         ],
     )
     assert main() == 0
-    assert "Total Revenue:** 150.0" in out.read_text(encoding="utf-8")
+    assert "Total Revenue:** 150.00" in out.read_text(encoding="utf-8")

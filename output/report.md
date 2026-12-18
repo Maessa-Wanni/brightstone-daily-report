@@ -1,21 +1,21 @@
 # Daily Orders Report
 
 - **Total Orders:** 5
-- **Total Revenue:** 1877.5
+- **Total Revenue:** 1118.50
 
 ## Top 5 Products
-- Pallet Jack Pro: 890.0
-- Barcode Scanner X1: 747.5
-- Thermal Label Roll: 120.0
-- Stretch Wrap Box: 120.0
+- Barcode Scanner X1: 747.50
+- Stretch Wrap Box: 250.00
+- Thermal Label Roll: 120.00
+- Pallet Jack Pro: 1.00
 
 ## Top 5 Customers
-- Van Dijk Retail: 1189.0
-- de Vries Supply: 448.5
-- Bakker Logistics: 120.0
-- Jansen Goods: 120.0
+- de Vries Supply: 448.50
+- Van Dijk Retail: 300.00
+- Jansen Goods: 250.00
+- Bakker Logistics: 120.00
 
 ## Revenue by Category
-- Hardware: 747.5
-- Supplies: 240.0
-- Equipment: 890.0
+- Hardware: 747.50
+- Supplies: 370.00
+- Equipment: 1.00

@@ -1,7 +1,7 @@
 import argparse
 import logging
 
-from report.exceptions import InvalidCsvError, MissingColumnError
+from report.exceptions import InvalidCsvError, MissingColumnError, ReportError
 from report.reader import read_orders
 from report.report import (
     ReportSummary,
@@ -60,11 +60,14 @@ def main() -> int:
         else:
             saved_path = write_markdown_report(summary, args.output)
 
-    except (InvalidCsvError, MissingColumnError) as exc:
+    except (InvalidCsvError, MissingColumnError, ReportError) as exc:
         logger.error("Input or data error: %s", exc)
         return 1
+    except OSError as exc:
+        logger.error("File or configuration error: %s", exc)
+        return 2
     except Exception as exc:
-        logger.error("Configuration or unexpected error: %s", exc)
+        logger.error("Unexpected error: %s", exc)
         return 2
 
     logger.info("Report saved to %s", saved_path)

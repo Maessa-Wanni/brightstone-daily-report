@@ -22,6 +22,15 @@ def test_totals_and_category() -> None:
     assert get_revenue_by_category(ORDERS) == {"CatA": 200.0, "CatB": 50.0}
 
 
+def test_category_sorting_with_unsorted_input() -> None:
+    orders = [
+        Order("1", "2026-12-06", "C1", "P1", "Overig", 1, 125.0),
+        Order("2", "2026-12-06", "C2", "P2", "Computer", 1, 658.9),
+    ]
+    result = get_revenue_by_category(orders)
+    assert list(result.items()) == [("Computer", 658.9), ("Overig", 125.0)]
+
+
 def test_top_products() -> None:
     assert get_top_products(ORDERS, limit=1) == [("P1", 200.0)]
 

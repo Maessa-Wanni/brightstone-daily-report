@@ -5,6 +5,10 @@ from report.exceptions import InvalidCsvError
 from report.report import ReportSummary
 
 
+def _fmt_amount(amount: float) -> str:
+    return f"{amount:.2f}"
+
+
 def _make_output_dir(output_path: Path) -> None:
     try:
         output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -19,14 +23,19 @@ def write_json_report(summary: ReportSummary, output_path_str: str) -> Path:
     _make_output_dir(output_path)
     payload = {
         "total_orders": summary.total_orders,
-        "total_revenue": summary.total_revenue,
+        "total_revenue": _fmt_amount(summary.total_revenue),
         "top_products": [
-            {"product": name, "revenue": amount} for name, amount in summary.top_products
+            {"product": name, "revenue": _fmt_amount(amount)}
+            for name, amount in summary.top_products
         ],
         "top_customers": [
-            {"customer": name, "revenue": amount} for name, amount in summary.top_customers
+            {"customer": name, "revenue": _fmt_amount(amount)}
+            for name, amount in summary.top_customers
         ],
-        "revenue_by_category": summary.revenue_by_category,
+        "revenue_by_category": {
+            category: _fmt_amount(amount)
+            for category, amount in summary.revenue_by_category.items()
+        },
     }
 
     try:
@@ -45,20 +54,20 @@ def write_markdown_report(summary: ReportSummary, output_path_str: str) -> Path:
         "# Daily Orders Report",
         "",
         f"- **Total Orders:** {summary.total_orders}",
-        f"- **Total Revenue:** {summary.total_revenue}",
+        f"- **Total Revenue:** {_fmt_amount(summary.total_revenue)}",
         "",
         "## Top 5 Products",
     ]
     for name, amount in summary.top_products:
-        lines.append(f"- {name}: {amount}")
+        lines.append(f"- {name}: {_fmt_amount(amount)}")
 
     lines.extend(["", "## Top 5 Customers"])
     for name, amount in summary.top_customers:
-        lines.append(f"- {name}: {amount}")
+        lines.append(f"- {name}: {_fmt_amount(amount)}")
 
     lines.extend(["", "## Revenue by Category"])
     for category, amount in summary.revenue_by_category.items():
-        lines.append(f"- {category}: {amount}")
+        lines.append(f"- {category}: {_fmt_amount(amount)}")
 
     try:
         with output_path.open(mode="w", encoding="utf-8") as file:
